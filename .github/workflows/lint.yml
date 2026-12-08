@@ -15,6 +15,13 @@ jobs:
      runs-on: ubuntu-latest
      steps:
        - uses: actions/checkout@v4
+       - name: Cache cargo registry
+         uses: actions/cache@v4
+         with:
+           path: |
+             ~/.cargo/registry
+             ~/.cargo/git
+           key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
        - name: Install dependencies
          run: sudo apt-get update && sudo apt-get install -y libwayland-dev libxkbcommon-dev pkg-config libudev-dev libinput-dev libdrm-dev libgbm-dev build-essential
        - name: depends
@@ -32,6 +39,13 @@ jobs:
      runs-on: windows-latest
      steps:
        - uses: actions/checkout@v4
+       - name: Cache cargo registry
+         uses: actions/cache@v4
+         with:
+           path: |
+             ~/.cargo/registry
+             ~/.cargo/git
+           key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
        - name: depends
          run: |
            cd ..
@@ -104,6 +118,13 @@ jobs:
      runs-on: macos-latest
      steps:
        - uses: actions/checkout@v4
+       - name: Cache cargo registry
+         uses: actions/cache@v4
+         with:
+           path: |
+             ~/.cargo/registry
+             ~/.cargo/git
+           key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
        - name: depends
          run: |
            cd ..
